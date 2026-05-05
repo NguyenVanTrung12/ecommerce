@@ -1,0 +1,145 @@
+﻿@foreach (var config in ViewBag.Configs)
+{
+    <div class="py-1 bg-black">
+        <div class="container">
+            <div class="row no-gutters d-flex align-items-start align-items-center px-md-0">
+                <div class="col-lg-12 d-block">
+                    <div class="row d-flex">
+                        <div class="col-md pr-4 d-flex topper align-items-center">
+                            <div class="icon mr-2 d-flex justify-content-center align-items-center"><span><i class="fa-solid fa-phone"></i></span></div>
+                            <span class="text">@config.Hotline</span>
+                        </div>
+                        <div class="col-md pr-4 d-flex topper align-items-center">
+                            <div class="icon mr-2 d-flex justify-content-center align-items-center"><span><i class="fa-solid fa-paper-plane"></i></span></div>
+                            <span class="text">@config.Mail5</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+    <div class="container">
+        @foreach (var i in ViewBag.ad)
+        {
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">@i.Name</a>
+        }
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="oi oi-menu"></span> Menu
+        </button>
+
+        <div class="collapse navbar-collapse" id="ftco-nav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active"><a asp-controller="Home" asp-action="Index" class="nav-link">Trang chủ</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Danh mục</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdown04">
+                        <a class="dropdown-item" asp-controller="Product" asp-action="Shop">Sản phẩm</a>
+                        <a class="dropdown-item" asp-controller="Cart" asp-action="Cart">Giỏ hàng</a>
+                        <a class="dropdown-item" asp-area="" asp-controller="Cart" asp-action="Checkout">
+                            Kiểm tra thông tin
+                        </a>
+
+
+
+                    </div>
+                </li>
+                <li class="nav-item"><a asp-controller="Product" asp-action="About" class="nav-link">Về chúng tôi</a></li>
+                <li class="nav-item"><a asp-controller="Product" asp-action="Blog" class="nav-link">Tin tức</a></li>
+                <li class="nav-item"><a asp-controller="Contact" asp-action="Contact" class="nav-link">Liên hệ</a></li>
+                <li class="nav-item cta cta-colored">
+                    <a asp-controller="Cart" asp-action="Cart" class="nav-link">
+                        <span><i class="fa-solid fa-cart-shopping"></i></span>
+                        [@ViewBag.CartCount]
+                    </a>
+                </li>
+                <!-- Icon tìm kiếm -->
+                <li class="nav-item">
+                    <a href="javascript:void(0)" class="nav-link" id="searchToggle">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </a>
+                </li>
+
+                <!-- Search Overlay -->
+                <div id="searchOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1050; text-align:center;">
+                    <div style="position:relative; top:20%; width:100%;">
+                        <div style="max-width:600px; margin:auto; position:relative;">
+                            <input type="text" id="searchBox" class="form-control" placeholder="Tìm sản phẩm..." autocomplete="off" />
+                            <div id="searchResults" class="bg-white shadow rounded mt-2"
+                                 style="position:absolute; width:100%; max-height:400px; overflow-y:auto; z-index:2000;">
+                            </div>
+                        </div>
+                        <button id="closeSearch" class="btn btn-light mt-3">Đóng</button>
+                    </div>
+                </div>
+
+
+                <li class="nav-item">
+                    @if (Context.Session.GetString("CustomerName") != null)
+                    {
+                        <div class="nav-link dropdown">
+                            <a href="#" class="dropdown-toggle text-white" data-toggle="dropdown" style="color:black !important">
+                                <i class="fa-solid fa-user"></i> @Context.Session.GetString("CustomerName")
+                            </a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" asp-controller="Customer" asp-action="ChangePasswords">Đổi mật khẩu</a>
+                                <form method="post" asp-controller="Customer" asp-action="Logout">
+                                    <button type="submit" class="dropdown-item">Đăng xuất</button>
+                                </form>
+                                <a class="dropdown-item" asp-controller="Order" asp-action="MyOrders">
+                                    <i class="bi bi-card-list me-1"></i> Đơn hàng của tôi
+                                </a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-controller="Customer" asp-action="Login" class="nav-link">
+                            <i class="fa-solid fa-user"></i>
+                        </a>
+                    }
+                </li>
+
+
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- END nav -->
+<script>
+    const searchToggle = document.getElementById("searchToggle");
+    const searchOverlay = document.getElementById("searchOverlay");
+    const closeSearch = document.getElementById("closeSearch");
+    const searchBox = document.getElementById("searchBox");
+    const searchResults = document.getElementById("searchResults");
+
+    searchToggle.addEventListener("click", () => {
+        searchOverlay.style.display = "block";
+        searchBox.focus();
+    });
+
+    closeSearch.addEventListener("click", () => {
+        searchOverlay.style.display = "none";
+        searchResults.innerHTML = "";
+        searchBox.value = "";
+    });
+
+    // Gõ đến đâu gọi search đến đó
+    searchBox.addEventListener("keyup", function () {
+        let keyword = this.value;
+        if (keyword.length === 0) {
+            searchResults.innerHTML = "";
+            return;
+        }
+
+        fetch(`/Product/Search?keyword=${encodeURIComponent(keyword)}`)
+            .then(res => res.text())
+            .then(html => {
+                searchResults.innerHTML = html;
+            })
+            .catch(err => console.error(err));
+    });
+</script>
+

@@ -1,0 +1,143 @@
+﻿@model X.PagedList.IPagedList<Shop_Clothes.Models.ImageDetail>
+@using X.PagedList.Mvc.Core
+@{
+    Layout = "AdminMaster";
+}
+<div class="container-fluid">
+    <h4>Quản Lí <b>Hình ảnh</b></h4>
+    <div class="table-wrapper">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="ImageDetail" asp-action="Create" class="btn btn-success" data-toggle="modal">
+                        <i class="material-icons">&#xE147;</i> <span>Thêm</span>
+                    </a>
+                    <a asp-controller="ImageDetail" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal">
+                        <i class="material-icons">&#xE15C;</i> <span>Xóa</span>
+                    </a>
+                    <a asp-controller="ImageDetail" asp-action="Index" class="btn btn-primary" data-toggle="modal">
+                        <i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Bảng cho Trang -->
+        <table class="table table-hover table-bordered">
+            <thead class="table-success">
+
+                <tr>
+                    <th>
+                        <span class="custom-checkbox">
+                            <input type="checkbox" id="selectAll" />
+                            <label for="selectAll"></label>
+                        </span>
+                    </th>
+
+                    <th>Tên</th>
+                    <th>Sản Phẩm Id</th>
+                    <th>Hình ảnh </th>
+                    <th>Trạng Thái</th>
+                    <th>Chức Năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var imgdetail in Model)
+                {
+                    <tr>
+                        <td class="TableView_tdCenter">
+                            <span class="custom-checkbox">
+                                <input type="checkbox" id="checkbox_@imgdetail.Id" name="options[]" value="@imgdetail.Id" />
+                                <label for="checkbox_@imgdetail.Id"></label>
+                            </span>
+                        </td>
+
+                        <td class="TableView_Text">@imgdetail.Name</td>
+                        <td class="TableView_Text">@imgdetail.ProductId</td>
+                        <td class="TableView_Img">
+                            @if (!string.IsNullOrEmpty(imgdetail.Image))
+                            {
+                                if (imgdetail.Image.StartsWith("/files/"))
+                                {
+                                    <img src="@imgdetail.Image" width="70px" alt="@imgdetail.Name" />
+                                }
+                                else
+                                {
+                                    <img src="/images/@imgdetail.Image" width="70px" alt="@imgdetail.Name" />
+                                }
+                            }
+                            else
+                            {
+                                <img src="/images/default-image.png" width="70px" alt="Default Image" />
+                            }
+                        </td>
+                        <td class="TableView_TextShort">
+                            @if (imgdetail.Active == 0)
+                            {
+                                <span class="badge bg-danger">Ẩn</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Hiển thị</span>
+                            }
+                        </td>
+
+                        <td style="width:200px">
+                            <a asp-controller="ImageDetail" asp-action="Edit" asp-route-id="@imgdetail.Id" class="edit" data-toggle="modal">
+                                <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
+                            </a>
+                            <a asp-controller="ImageDetail" asp-action="Delete" onclick="return confirm('Bạn có muốn xóa dữ liệu này không')" asp-route-id="@imgdetail.Id" class="delete" data-toggle="modal">
+                                <i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="clearfix">
+
+            <ul class="pagination">
+                @Html.PagedListPager(Model, page => Url.Action("Index", "ImageDetail", new { page = page }))
+            </ul>
+        </div>
+
+        <!-- Modal structure for Create/Edit/Delete actions -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Action</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Modal content goes here -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="ImageDetail" asp-action="Create" class="btn btn-success" data-toggle="modal">
+                        <i class="material-icons">&#xE147;</i> <span>Thêm</span>
+                    </a>
+                    <a asp-controller="ImageDetail" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal">
+                        <i class="material-icons">&#xE15C;</i> <span>Xóa</span>
+                    </a>
+                    <a asp-controller="ImageDetail" asp-action="Index" class="btn btn-primary" data-toggle="modal">
+                        <i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

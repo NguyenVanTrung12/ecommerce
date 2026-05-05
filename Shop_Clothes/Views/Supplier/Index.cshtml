@@ -1,0 +1,92 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model X.PagedList.IPagedList<Shop_Clothes.Models.Supplier>
+@using X.PagedList.Mvc.Core;
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+
+<div class="container-fluid">
+    <h4>Quản Lí <b>Nhà cung cấp</b></h4>
+    <div class="table-wrapper">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Supplier" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Supplier" asp-action="Delete" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Supplier" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-success">
+                    <tr>
+                        <th>
+                            <span class="custom-checkbox">
+                                <input type="checkbox" id="selectAll" />
+                                <label for="selectAll"></label>
+                            </span>
+                        </th>
+                        <th>Tên nhà cung cấp</th>
+                        <th>Địa chỉ</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sp in Model)
+                    {
+                        <tr>
+                            <td class="TableView_tdCenter">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="checkbox1" name="options[]" value="1" />
+                                    <label for="checkbox1"></label>
+                                </span>
+                            </td>
+                            <td class="TableView_Text">@sp.Name</td>
+                            <td>@sp.Address</td>
+                            <td>@sp.Email</td>
+                            <td class="TableView_Text">@sp.Phone</td>
+                            <td class="TableView_Function">
+                                <a asp-action="Add" class="add" asp-route-strLevel="" data-toggle="modal"><i class="material-icons">&#xE147;</i></a>
+                                <a asp-controller="Supplier" asp-action="Edit" asp-route-id="@sp.Id" class="edit" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i></a>
+                                <a asp-controller="Supplier" asp-action="Delete" asp-route-id="@sp.Id" class="delete" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="clearfix">
+            <div class="clearfix">
+                @Html.PagedListPager(Model, page => Url.Action("Index", "Supplier", new { page = page }))
+            </div>
+        </div>
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Supplier" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Supplier" asp-action="Delete" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Supplier" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

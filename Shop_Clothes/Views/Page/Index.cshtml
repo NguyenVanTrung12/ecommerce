@@ -1,0 +1,147 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "AdminMaster";
+}
+
+@model X.PagedList.IPagedList<Shop_Clothes.Models.Page>
+@using Shop_Clothes.Models
+@using X.PagedList.Mvc.Core;
+
+
+<div class="container-fluid">
+    <div class="table-wrapper">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Page" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Page" asp-action="DeleteAll" class="btn btn-danger" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa bảng</span></a>
+                    <a asp-controller="Page" asp-action="" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-success">
+                    <tr>
+                        <th>
+                            <span class="custom-checkbox">
+                                <input type="checkbox" id="selectAll" />
+                                <label for="selectAll"></label>
+                            </span>
+                        </th>
+                        <th>Tên danh mục </th>
+                        <th>Nội dung</th>
+                        <th>Liên kết</th>
+                        <th>Thứ tự</th>
+                        <th>Kích hoạt</th>
+                        <th>Trang chủ</th>
+
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="TableView_tdCenter">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="checkbox1" name="options[]" value="1" />
+                                    <label for="checkbox1"></label>
+                                </span>
+                            </td>
+                            <td class="TableView_Text">
+                                @Html.DisplayName(StringHelper.ShowNameLevel(item.Name, item.Level))
+                            </td>
+                            <td class="TableView_Text">@item.Content</td>
+                            <td class="TableView_Text">@item.Link</td>
+                            <td>@item.Ord</td>
+                            <td class="TableView_TextShort">
+                                @if (item.Active == 1)
+                                {
+                                    <span class="badge bg-success">Hiển thị</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Ẩn</span>
+                                }
+                            </td>
+                            <td class="TableView_TextShort">
+                                @if (item.Index == 1)
+                                {
+                                    <span class="badge bg-success">Hiển thị</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Ẩn</span>
+                                }
+                            </td>
+
+                            <td class="TableView_Function">
+                                <a asp-action="Add" asp-controller="Page" asp-route-strLevel="@item.Level" class="add" data-toggle="modal"><i class="material-icons">&#xE147;</i></a>
+                                <a asp-controller="Page" asp-action="Edit" asp-route-strLevel="@item.Level" asp-route-id="@item.Id" class="edit" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Chỉnh sửa">&#xE254;</i></a>
+                                <a asp-controller="Page" asp-action="Delete" asp-route-id="@item.Id" class="delete" onclick="return confirm('Bạn có chắc muốn xóa không?');" data-toggle="modal">
+                                    <i class="material-icons" data-toggle="tooltip" title="Xóa">&#xE872;</i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="clearfix">
+
+            <ul class="pagination">
+                <li class="page-item ">@Html.PagedListPager(Model, page => Url.Action("Index", "Page", new { page = page }))</li>
+            </ul>
+        </div>
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Page" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Page" asp-action="DeleteAll" class="btn btn-danger" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?'); data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa bảng</span></a>
+                    <a asp-controller="Page" asp-action="" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i> <span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function resetFilters() {
+        // Reset giá trị của select
+        document.getElementById("Position").value = "";
+
+        // Xóa tham số lọc trong URL
+        const url = new URL(window.location);
+        url.searchParams.delete('position');  // Xóa tham số 'position'
+        window.location.href = url.toString();  // Chuyển hướng lại trang với URL đã sửa
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,203 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    Layout = "AdminMaster";
+}
+
+@model Shop_Clothes.Models.Page;
+
+<div class="container">
+    <form asp-action="Edit" method="post">
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2 style="color:black"></h2>
+                </div>
+                <div class="col-sm-6">
+                    <a class="btn btn-primary" asp-controller="Page" asp-action="Index">Trở lại<i class='fas'>&#xf3e5;</i></a>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Lưu lại</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <input type="hidden" class="form-control" asp-for="Id">
+                <div class=" ">
+                    <label for="" class="form-label">Tên:</label>
+                    <input type="text" class="form-control" asp-for="Name">
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="">
+                    <label for="" class="form-label">Nội dung:</label>
+                    <input type="text" class="form-control" asp-for="Content">
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+                <div class="">
+                    <label for="" class="form-label">Tiêu đề:</label>
+                    <input type="text" class="form-control" asp-for="Title">
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <!-- Kiểu liên kết -->
+                <div class="form-group">
+                    <label for="pageLink" class="form-label">Liên kết:</label>
+                    <select id="pageLink" class="form-check-inline">
+                        <option value="inputLink">Nhập liên kết</option>
+                        <option value="moduleLink">Liên kết module</option>
+                    </select>
+                    <span asp-validation-for="Link" class="text-danger"></span>
+                </div>
+
+                <!-- Nhập liên kết -->
+                <div class="form-group hidePage" id="linkInputGroup">
+                    <input type="text" class="form-control" asp-for="Link" id="pageInfoLink">
+                    <span asp-validation-for="Link" class="text-danger"></span>
+                </div>
+
+                <!-- Liên kết module -->
+                <div class="form-group hidePage" id="pageLinkModule">
+                    <label class="form-label"><strong>Liên kết module:</strong></label>
+                    <select asp-for="Link" class="form-check-inline" id="moduleLinkSelect" onchange="updateLinkInput(this)">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var gl in ViewBag.Cate)
+                        {
+                            string strurl = $"/danh-muc/{gl.Tag}_{gl.Id}.html";
+                            <option value="@strurl">@Html.DisplayName(StringHelper.ShowNameLevel(gl.Name, gl.Level))</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Link" class="text-danger"></span>
+                </div>
+
+            </div>
+            <div class="col-6">
+                <div class="">
+                    <label for="pageLink" class="form-label">Kiểu hiển thị:</label>
+                    <select id="Target" class="form-control" asp-for="Target">
+                        <option value="_self">_self</option>
+                        <option value="_blank">_blank</option>
+                    </select>
+                    <span asp-validation-for="Target" class="text-danger"></span>
+                </div>
+                <!-- Vị trí hiển thị -->
+                <div class="">
+                    <label class="form-label"><b>Vị trí hiển thị</b></label>
+                    <select class="form-control" asp-for="Position">
+                        <option value="0">Menu trên</option>
+                        <option value="1">Menu giữa</option>
+                        <option value="2">Menu dưới</option>
+                        <option value="3">Giữa dưới</option>
+                    </select>
+                    <span asp-validation-for="Position" class="text-danger"></span> <!-- Hiển thị lỗi nếu có -->
+                </div>
+                <div class="">
+                    <label for="" class="form-label">Thứ tự:</label>
+                    <input type="number" class="form-control" asp-for="Ord">
+                    <span asp-validation-for="Ord" class="text-danger"></span>
+                </div>
+                <div class="">
+                    <label for="" class="form-label">Miêu tả:</label>
+                    <textarea type="text" class="form-control" asp-for="Description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="">
+                <label for="" class="form-label">Chi tiết:</label>
+                <textarea type="text" class="form-control" asp-for="Detail"></textarea>
+                <span asp-validation-for="Detail" class="text-danger"></span>
+            </div>
+            <div class="">
+                <div class="form-check">
+                    <label for="Index" class="form-check-label">Trang chủ</label>
+                    <input type="checkbox" id="Index" class="form-check-input"
+                           name="Index" value="1" @(Model?.Index == 1 ? "checked" : "") />
+                </div>
+                <input type="hidden" name="Index" value="0" />
+            </div>
+            <div class="">
+                <div class="form-check">
+                    <label for="Active" class="form-check-label">Kích hoạt</label>
+                    <input type="checkbox" id="Active" class="form-check-input"
+                           name="Active" value="1" @(Model?.Active == 1 ? "checked" : "") />
+                </div>
+                <input type="hidden" name="Active" value="0" />
+            </div>
+
+        </div>
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2 style="color:black"></h2>
+                </div>
+                <div class="col-sm-6">
+                    <a class="btn btn-primary" asp-controller="Page" asp-action="Index">Trở lại<i class='fas'>&#xf3e5;</i></a>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Lưu lại</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+    <script type="text/javascript" src="~/lib/jqueryui/jquery-ui.min.js"></script>
+    <script src="~/elfinder/js/elfinder.min.js"></script>
+    <script src="~/ckeditor/ckeditor.js"></script>
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function () {
+            const pageLinkSelect = document.getElementById('pageLink');
+            const linkInputGroup = document.getElementById('linkInputGroup');
+            const pageLinkModule = document.getElementById('pageLinkModule');
+            const pageInfoLink = document.getElementById('pageInfoLink');
+
+            // Hàm hiển thị/ẩn nhóm phần tử dựa trên kiểu liên kết
+            function togglePageLink() {
+                const isInputLink = pageLinkSelect.value === 'inputLink';
+                linkInputGroup.style.display = isInputLink ? 'block' : 'none';
+                pageLinkModule.style.display = isInputLink ? 'none' : 'block';
+            }
+
+            // Hàm cập nhật giá trị input theo lựa chọn module
+            window.updateLinkInput = function (selectElement) {
+                pageInfoLink.value = selectElement.value || '';
+            };
+
+            // Gán sự kiện thay đổi
+            pageLinkSelect.addEventListener('change', togglePageLink);
+
+            // Hiển thị ban đầu
+            togglePageLink();
+        });
+
+        $(document).ready(function () {
+            if ($('#btnBrowse') != undefined) {
+                $('#btnBrowse').click(function () {
+                    var fm = $('<div id="elfinder" />').dialogelfinder({
+                        url: '/quan-ly-tep-tin/connector',
+                        baseUrl: "/elfinder/",
+                        width: 840,
+                        height: 450,
+                        destroyOnClose: true,
+                        title: 'Quản lý tệp tin',
+                        getFileCallback: function (files, fm) {
+                            $('#Image').val('/' + files[0].path);
+                            $('#PictureView').attr('src', '/' + files[0].path);
+                        },
+                        commandsOptions: {
+                            getfile: {
+                                multiple: true,
+                                oncomplete: 'close',
+                                folders: false
+                            }
+                        }
+                    }).dialogelfinder('instance');
+                })
+            }
+        });
+        CKEDITOR.replace('Detail');
+    </script>
+
+}

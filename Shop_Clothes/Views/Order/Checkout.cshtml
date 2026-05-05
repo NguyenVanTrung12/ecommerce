@@ -1,0 +1,139 @@
+﻿@model Shop_Clothes.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Thanh toán";
+    Layout = "_Layout";
+
+    var subtotal = Model.CartItems.Sum(x => x.Price * x.Quantity);
+    var delivery = 0; // tạm thời free ship
+    var discount = 0;
+    var total = subtotal + delivery - discount;
+}
+
+
+<div class="hero-wrap hero-bread" style="background-image: url('images/bg_6.jpg');">
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+            <div class="col-md-9 ftco-animate text-center">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a href="/">Trang chủ</a></span>
+                    <span>Thanh toán</span>
+                </p>
+                <h1 class="mb-0 bread">Thanh toán</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 ftco-animate">
+                <form asp-controller="Cart" asp-action="PlaceOrder" method="post" class="billing-form">
+                    <h3 class="mb-4 billing-heading">Thông tin thanh toán</h3>
+                    <div class="row align-items-end">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="firstname">Họ và tên</label>
+                                <input type="text" name="FullName" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="phone">Số điện thoại</label>
+                                <input type="text" name="Phone" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="w-100"></div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="address">Địa chỉ</label>
+                                <input type="text" name="Address" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="emailaddress">Email</label>
+                                <input type="email" name="Email" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5 pt-3 d-flex">
+                        <div class="col-md-6 d-flex">
+                            <div class="cart-detail cart-total bg-light p-3 p-md-4">
+                                <h3 class="billing-heading mb-4">Tổng giỏ hàng</h3>
+                                <p class="d-flex">
+                                    <span>Tạm tính</span>
+                                    <span>@subtotal.ToString("N0") ₫</span>
+                                </p>
+                                <p class="d-flex">
+                                    <span>Phí vận chuyển</span>
+                                    <span>@delivery.ToString("N0") ₫</span>
+                                </p>
+                                <p class="d-flex">
+                                    <span>Giảm giá</span>
+                                    <span>@discount.ToString("N0") ₫</span>
+                                </p>
+                                <hr>
+                                <p class="d-flex total-price">
+                                    <span>Tổng cộng</span>
+                                    <span>@total.ToString("N0") ₫</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="cart-detail bg-light p-3 p-md-4">
+                                <h3 class="billing-heading mb-4">Phương thức thanh toán</h3>
+                                <div class="form-group">
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="PaymentMethod" value="1" class="mr-2" checked>
+                                            Thanh toán khi nhận hàng (COD)
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="PaymentMethod" value="2" class="mr-2">
+                                            Thanh toán qua VNPay
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="PaymentMethod" value="3" class="mr-2">
+                                            Chuyển khoản ngân hàng
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="PaymentMethod" value="4" class="mr-2">
+                                            Thanh toán qua Paypal
+                                        </label>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label><input type="checkbox" required class="mr-2"> Tôi đồng ý với điều khoản và điều kiện</label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary py-3 px-4">Đặt hàng</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div> <!-- .col-md-8 -->
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Báo cáo lượng truy cập";
+    Layout = "AdminMaster";
+}
+<style>
+    .rank-1 {
+        background-color: #FFD700; /* vàng gold */
+        color: #000;
+    }
+
+    .rank-2 {
+        background-color: #E5E5E5; /* bạc sáng */
+        color: #000;
+        border: 1px solid #bbb;
+    }
+
+    .rank-3 {
+        background-color: #CD7F32; /* đồng */
+        color: #fff;
+    }
+
+    .rank-other {
+        background-color: #4A90E2; /* xanh dương nhạt */
+        color: #fff;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa; /* hover nhẹ */
+    }
+</style>
+
+<h2 class="mb-4 text-center">📊 Báo cáo lượng truy cập</h2>
+
+<div class="row g-4">
+    <!-- Biểu đồ -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white fw-bold">
+                Lượt truy cập 7 ngày gần nhất
+            </div>
+            <div class="card-body">
+                <canvas id="chartVisits" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 5 -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white fw-bold">
+                Top 5 trang được truy cập nhiều
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 text-center align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Hạng</th>
+                            <th>Trang</th>
+                            <th>Lượt</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int rank = 1;
+                            foreach (var item in ViewBag.TopPages)
+                            {
+                                string rankIcon = rank == 1 ? "🥇" : (rank == 2 ? "🥈" : (rank == 3 ? "🥉" : "🔹"));
+                                string badgeClass = rank == 1 ? "rank-1"
+                                : rank == 2 ? "rank-2"
+                                : rank == 3 ? "rank-3"
+                                : "rank-other";
+
+                                string rowClass = rank == 1 ? "fw-bold" : "";
+                                <tr class="@rowClass">
+                                    <td>
+                                        <span class="badge @badgeClass">@rankIcon @rank</span>
+                                    </td>
+                                    <td>@item.Name</td>
+                                    <td><span class="badge bg-primary">@item.Count</span></td>
+                                </tr>
+                                rank++;
+                            }
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('chartVisits').getContext('2d');
+
+    const labels = @Html.Raw(ViewBag.Labels);
+    const dataCounts = @Html.Raw(ViewBag.Counts);
+
+    // Gradient background
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, 'rgba(54, 162, 235, 0.6)');
+    gradient.addColorStop(1, 'rgba(54, 162, 235, 0)');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Lượt truy cập',
+                data: dataCounts,
+                borderColor: '#007bff',
+                backgroundColor: gradient,
+                pointBackgroundColor: '#007bff',
+                pointBorderColor: '#fff',
+                pointHoverRadius: 6,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: { font: { size: 14 } }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 50 }
+                }
+            }
+        }
+    });
+</script>

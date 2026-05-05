@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Add";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+@model Shop_Clothes.Models.Brand
+
+<div class="container">
+    <form asp-action="Save" asp-controller="Brand" method="post" enctype="multipart/form-data">
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2 style="color:black">Thêm Thương Hiệu</h2>
+                </div>
+                <div class="col-sm-6 text-end">
+                    <a class="btn btn-primary" asp-controller="Brand" asp-action="Index">
+                        Trở lại<i class='fas'>&#xf3e5;</i>
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Lưu lại
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <label for="brandName" class="form-label">Tên thương hiệu</label>
+                <input type="text" class="form-control" id="brandName" asp-for="Name">
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <label for="brandName" class="form-label">Nội dung</label>
+                <input type="text" class="form-control" id="brandName" asp-for="Description">
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                    @* <h2 style="color:black">Thêm Thương Hiệu</h2> *@
+                </div>
+                <div class="col-sm-6 text-end">
+                    <a class="btn btn-primary" asp-controller="Brand" asp-action="Index">
+                        Trở lại<i class='fas'>&#xf3e5;</i>
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Lưu lại
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+

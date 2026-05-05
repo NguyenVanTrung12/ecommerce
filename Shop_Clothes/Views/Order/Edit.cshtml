@@ -1,0 +1,86 @@
+﻿@model Shop_Clothes.Models.Order
+@{
+    ViewData["Title"] = "Sửa đơn hàng";
+    Layout = "AdminMaster";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Sửa đơn hàng #@Model.Id</h5>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="PaymentStatus" />
+
+
+                <!-- Thông tin khách hàng -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label fw-bold"></label>
+                        <input asp-for="Name" class="form-control" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Mail" class="form-label fw-bold"></label>
+                        <input asp-for="Mail" class="form-control" readonly />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-bold"></label>
+                        <input asp-for="Phone" class="form-control" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Address" class="form-label fw-bold"></label>
+                        <input asp-for="Address" class="form-control" readonly />
+                    </div>
+                </div>
+
+                <!-- Ngày đặt & Tổng tiền -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Date" class="form-label fw-bold">Ngày đặt</label>
+                        <input asp-for="Date" class="form-control" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="TotalPrice" class="form-label fw-bold">Tổng tiền</label>
+                        <input value="@String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:C0}", Model.TotalPrice ?? 0)" 
+                               class="form-control" readonly />
+                    </div>
+                </div>
+
+                <!-- Trạng thái -->
+                <div class="mb-3">
+                    <label asp-for="Status" class="form-label fw-bold">Trạng thái</label>
+                    <select asp-for="Status" class="form-select"
+                            asp-items="@(new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Chờ xử lý", Value = "0" },
+                new SelectListItem { Text = "Đang giao", Value = "1" },
+                new SelectListItem { Text = "Hoàn thành", Value = "2" },
+                new SelectListItem { Text = "Đã hủy", Value = "3" }
+            })">
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+
+
+                <!-- Nút hành động -->
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fa fa-save"></i> Lưu thay đổi
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

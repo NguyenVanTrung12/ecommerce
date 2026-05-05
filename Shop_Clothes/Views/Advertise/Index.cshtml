@@ -1,0 +1,165 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+@model X.PagedList.IPagedList<Shop_Clothes.Models.Advertise>
+@using X.PagedList.Mvc.Core;
+<div class="container-fluid">
+    <h4>Quản Lí <b>Quảng Cáo</b></h4>
+    <form method="GET" action="@Url.Action("Index", "Advertise")">
+        <div class="row mb-3">
+
+            <select name="position" class="form-check-inline" id="Position" style="width: 120px; height: 30px; margin:20px 30px 0px;">
+                <option>--Tất cả--</option>
+                <option value="1">Banner</option>
+                <option value="2">Slide trang chủ</option>
+                <option value="3">Icon</option>
+                <option value="4">Mạng xã hội</option>
+                <option value="5">Đối tác</option>
+                <option value="6">Logo</option>
+            </select>
+
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary mr-2">Lọc</button>
+                <button type="button" class="btn btn-secondary" onclick="resetFilters()">Bỏ lọc</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-wrapper">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Advertise" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Advertise" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Advertise" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-success">
+                    <tr>
+                        <th>
+                            <span class="custom-checkbox">
+                                <input type="checkbox" id="selectAll" />
+                                <label for="selectAll"></label>
+                            </span>
+                        </th>
+                        <th>Tên quảng cáo </th>
+                        <th>Hình ảnh</th>
+                        <th>Độ rộng</th>
+                        <th>Chiều cao</th>
+                        <th>Thứ tự</th>
+                        <th>Chưa xem</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ad in Model)
+                    {
+                        <tr>
+                            <td class="TableView_tdCenter">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="checkbox1" name="options[]" value="1" />
+                                    <label for="checkbox1"></label>
+                                </span>
+                            </td>
+                            <td class="TableView_Text">@ad.Name</td>
+                            <td class="TableView_Img">
+                                <img src="@ad.Image" width="150px" height="150px" />
+                            </td>
+                            <td class="TableView_Text">@ad.Wigth</td>
+                            <td class="TableView_Text">@ad.Height</td>                          
+                            <th class="TableView_TextShort">
+                                @if (ad.Position == 1)
+                                {
+                                    <span>Banner</span>
+                                }
+                                else if (ad.Position == 2)
+                                {
+                                    <span>Slide trang chủ</span>
+                                }
+                                else if (ad.Position == 3)
+                                {
+                                    <span>Icon</span>
+                                }
+                                else if (ad.Position == 4)
+                                {
+                                    <span>Mạng xã hội</span>
+                                }
+                                else if (ad.Position == 5)
+                                {
+                                    <span>Đối tác</span>
+                                }
+                                else if (ad.Position == 6)
+                                {
+                                    <span>Logo</span>
+                                }
+                                else
+                                {
+                                    <span></span>
+                                }
+                            </th>
+                            <td class="TableView_TextShort">
+                                @if (ad.Active == 0)
+                                {
+                                    <span class="badge bg-danger">Ẩn</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Hiển thị</span>
+                                }
+                            </td>
+                            <td class="TableView_Function">
+                                <a asp-controller="Advertise" asp-action="Edit" asp-route-id="@ad.Id" class="edit" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i></a>
+                                <a asp-controller="Advertise" asp-action="Delete" onclick="return confirm('Bạn có chắc muốn xóa không?');" asp-route-id="@ad.Id" class="delete" data-toggle="modal">
+                                    <i class="material-icons" data-toggle="tooltip" title="Xóa">&#xE872;</i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="clearfix">
+            @Html.PagedListPager(Model, page => Url.Action("Index", "Advertise", new { page = page }))
+        </div>
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Advertise" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Advertise" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Advertise" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i> <span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function resetFilters() {
+        // Reset giá trị của select
+        document.getElementById("Position").value = "";
+
+        // Xóa tham số lọc trong URL
+        const url = new URL(window.location);
+        url.searchParams.delete('position');  // Xóa tham số 'position'
+        window.location.href = url.toString();  // Chuyển hướng lại trang với URL đã sửa
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+

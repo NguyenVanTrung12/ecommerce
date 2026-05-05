@@ -1,0 +1,20 @@
+﻿@model Shop_Clothes.Models.Order
+@{
+    ViewData["Title"] = "Kết quả thanh toán";
+    Layout = "_Layout";
+}
+<div class="container mt-5">
+    <h2>Kết quả thanh toán</h2>
+    @if (Model.PaymentStatus == 1)
+    {
+        <div class="alert alert-success">Thanh toán thành công! Mã GD: @Model.TransactionId</div>
+    }
+    else if (Model.PaymentStatus == 2)
+    {
+        <div class="alert alert-danger">Thanh toán thất bại.</div>
+    }
+    else
+    {
+        <div class="alert alert-warning">Thanh toán đang chờ xử lý...</div>
+    }
+</div>

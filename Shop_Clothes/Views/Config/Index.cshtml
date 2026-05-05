@@ -1,0 +1,106 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model X.PagedList.IPagedList<Shop_Clothes.Models.Config>
+@using X.PagedList.Mvc.Core;
+
+@{
+    Layout = "AdminMaster";
+}
+<style>
+    img {
+        width: 100px !important;
+        height: auto !important;
+    }
+</style>
+<div class="container-fluid">
+    <h4>Quản lý <b>Config </b></h4>
+    <div class="table-wrapper">
+        <!-- Phần Tiêu Đề Bảng -->
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                    <!-- Bạn có thể thêm tiêu đề hoặc thông tin ở đây -->
+                </div>
+                <div class="col-sm-6">
+                    @* Nút hành động: Xóa, Thêm mới, Làm mới *@
+                    <a asp-controller="Config" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Config" asp-action="Add" class="btn btn-success" data-toggle="modal" data-target="#addPageModal"><i class="material-icons">&#xE147;</i> <span>Thêm mới</span></a>
+                    <a asp-controller="Config" asp-action="Index" class="btn btn-primary"><i class="fa-solid fa-arrows-rotate"></i> <span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bảng cho Trang -->
+        <table class="table table-hover table-bordered">
+            <thead class="table-success">
+                <tr>
+                    <th>
+                        <span class="custom-checkbox">
+                            <input type="checkbox" id="selectAll" />
+                            <label for="selectAll"></label>
+                        </span>
+                    </th>
+                    <th>Tiêu đề  </th>
+                    <th>Miêu tả </th>
+                    <th>Đường dây nóng </th>
+                    <th>Địa chỉ </th>
+                    <th>
+                        Liên hệ
+                    </th>
+
+                    <th style="text-align:center">Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obk in Model)
+                {
+                    <tr>
+                        <td class="TableView_tdCenter">
+                            <span class="custom-checkbox">
+                                <input type="checkbox" id="checkbox@obk.Id" name="options[]" value="@obk.Id" />
+                                <label for="checkbox@obk.Id"></label>
+                            </span>
+                        </td>
+                        <td class="TableView_Text">@obk.Title</td>
+                        <td class="TableView_Text">@obk.Description</td>
+                        <td class="TableView_Text">@obk.Hotline</td>
+                        <td class="TableView_Text">@obk.Address</td>
+                        
+
+                        <td class="TableView_Function">
+
+                            <a asp-controller="Config" asp-action="Edit" asp-route-id="@obk.Id" class="edit" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Chỉnh sửa">&#xE254;</i></a>
+                            <a asp-controller="Config" asp-action="Delete" asp-route-id="@obk.Id" onclick="return confirm('Bạn có chắc muốn xóa không?');" class="delete" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Xóa">&#xE872;</i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!-- Phân Trang -->
+        <div class="clearfix">
+
+            <ul class="pagination">
+                <li class="page-item">@Html.PagedListPager(Model, page => Url.Action("Index", "Config", new { page = page }))</li>
+            </ul>
+        </div>
+
+        <!-- Bảng Quản Lý Thành Viên (Có thể tách thành một phần view khác nếu cần thiết) -->
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2>Quản lý <b>Thành viên</b></h2>
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Config" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Config" asp-action="Add" class="btn btn-success" data-toggle="modal" data-target="#addPageModal"><i class="material-icons">&#xE147;</i> <span>Thêm mới</span></a>
+                    <a asp-controller="Config" asp-action="Index" class="btn btn-primary"><i class="fa-solid fa-arrows-rotate"></i> <span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

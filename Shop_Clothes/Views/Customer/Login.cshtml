@@ -1,0 +1,122 @@
+﻿@model Shop_Clothes.Models.Customer
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập & Đăng ký</title>
+    <link rel="stylesheet" href="/css/login.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="bodyuser">
+        <div class="container form-login" style="height:630px">
+
+            <!-- Form Login -->
+            <div class="form-box login">
+                <form asp-action="Login" asp-controller="Customer" method="post">
+                    @Html.AntiForgeryToken()
+                    <h1>Đăng nhập</h1>
+                    <div class="input-box">
+                        <input type="text" name="username" placeholder="Tên đăng nhập" required autofocus />
+                        <i class='bx bxs-user'></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" name="password" placeholder="Mật khẩu" required />
+                        <i class='bx bxs-lock-alt'></i>
+                    </div>
+                    <div class="forgot-link">
+                        <a asp-controller="Customer" asp-action="ForgotPassword">Quên mật khẩu?</a>
+                    </div>
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div style="color: red;">@ViewBag.ErrorMessage</div>
+                    }
+                    <br />
+                    <button type="submit" class="btn">Đăng nhập</button>
+                </form>
+
+            </div>
+
+            <!-- Form Register -->
+            <!-- Form Register -->
+            <div class="form-box register">
+                <form asp-action="Register" asp-controller="Customer" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                    }
+
+                    <h1>Đăng ký tài khoản</h1>
+
+                    <!-- Tên đăng nhập -->
+                    <div class="input-box">
+                        <input asp-for="UserName" placeholder="Tên đăng nhập" class="form-control" />
+                        <i class='bx bxs-user'></i>
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Họ và tên -->
+                    <div class="input-box">
+                        <input asp-for="Name" placeholder="Họ và tên" class="form-control" />
+                        <i class='bx bxs-user'></i>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="input-box">
+                        <input asp-for="Email" placeholder="Email của bạn" class="form-control" />
+                        <i class='bx bxs-envelope'></i>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- Địa chỉ -->
+                    <div class="input-box">
+                        <input asp-for="Address" placeholder="Địa chỉ của bạn" class="form-control" />
+                        <i class='bx bxs-map'></i>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                    <!-- Số điện thoại -->
+                    <div class="input-box">
+                        <input asp-for="Phone" placeholder="Số điện thoại" class="form-control" />
+                        <i class='bx bxs-phone'></i>
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <!-- Mật khẩu -->
+                    <div class="input-box">
+                        <input asp-for="Password" type="password" placeholder="Mật khẩu của bạn" class="form-control" />
+                        <i class='bx bxs-lock-alt'></i>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn">Đăng ký</button>
+                </form>
+            </div>
+
+
+            <!-- Toggle -->
+            <div class="toggle-box">
+                <div class="toggle-panel toggle-left">
+                    <h1>Xin chào, Chào mừng!</h1>
+                    <p>Bạn chưa có tài khoản?</p>
+                    <button class="btn register-btn">Đăng ký</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Chào mừng trở lại</h1>
+                    <p>Bạn đã có tài khoản?</p>
+                    <button class="btn login-btn">Đăng nhập</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/js/login.js"></script>
+</body>
+</html>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

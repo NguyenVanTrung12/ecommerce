@@ -1,0 +1,102 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model X.PagedList.IPagedList<Shop_Clothes.Models.User>
+@using X.PagedList.Mvc.Core;
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+
+<div class="container-fluid">
+    <h4>Quản Lí <b>UserAdmin</b></h4>
+    <div class="table-wrapper">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="User" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="User" asp-action="Delete" class="btn btn-danger" data-toggle="modal" onclick="return confirm('Bạn có chắc chắn muốn xóa toàn bộ người dùng? Hành động này rất nguy hiểm và không thể hoàn tác.');"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="User" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-success">
+                    <tr>
+                        <th>
+                            <span class="custom-checkbox">
+                                <input type="checkbox" id="selectAll" />
+                                <label for="selectAll"></label>
+                            </span>
+                        </th>
+                        <th>Tên người dùng</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Email</th>                       
+                        <th>Trạng thái</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="TableView_tdCenter">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="checkbox1" name="options[]" value="1" />
+                                    <label for="checkbox1"></label>
+                                </span>
+                            </td>
+                            <td class="TableView_Text">@user.Name</td>
+                            <td>@user.UserName</td>
+                            <td class="TableView_Text">@user.Mail</td>
+                            
+                            <td class="TableView_TextShort">
+                                @if (user.Active == 1)
+                                {
+                                    <span class="badge bg-success">Kích hoạt</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Tạm khóa</span>
+                                }
+                            </td>
+                            <td class="TableView_Function">
+                                <a asp-action="Add" class="add" asp-route-strLevel="" data-toggle="modal"><i class="material-icons">&#xE147;</i></a>
+                                <a asp-controller="User" asp-action="Edit" asp-route-id="@user.Id" class="edit" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i></a>
+                                <a asp-controller="User" asp-action="Delete" asp-route-id="@user.Id" class="delete" data-toggle="modal" onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này không? Hành động này không thể hoàn tác.');"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="clearfix">
+            <div class="clearfix">
+                @Html.PagedListPager(Model, page => Url.Action("Index", "User", new { page = page }))
+            </div>
+        </div>
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="User" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="User" asp-action="Delete" class="btn btn-danger" data-toggle="modal" onclick="return confirm('Bạn có chắc chắn muốn xóa toàn bộ người dùng? Hành động này rất nguy hiểm và không thể hoàn tác.');"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="User" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

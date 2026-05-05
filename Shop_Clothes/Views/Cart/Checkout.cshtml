@@ -1,0 +1,60 @@
+﻿@model Shop_Clothes.Models.CheckoutViewModel
+@{
+    ViewData["Title"] = "Thanh toán";
+    Layout = "_Layout";
+    var subtotal = Model.CartItems?.Sum(x => x.Price * x.Quantity) ?? 0;
+    var delivery = 0;
+    var discount = 0;
+    var total = subtotal + delivery - discount;
+}
+
+<div class="container">
+    <h1>Thanh toán</h1>
+    <form asp-action="Checkout" method="post">
+        <div>
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" />
+            <span asp-validation-for="FullName"></span>
+        </div>
+        <div>
+            <label asp-for="Phone"></label>
+            <input asp-for="Phone" />
+            <span asp-validation-for="Phone"></span>
+        </div>
+        <div>
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email"></span>
+        </div>
+        <div>
+            <label asp-for="Address"></label>
+            <input asp-for="Address" />
+            <span asp-validation-for="Address"></span>
+        </div>
+
+        <h4>Giỏ hàng</h4>
+        <ul>
+            @foreach (var it in Model.CartItems)
+            {
+                <li>@it.ProductName — @it.Quantity x @it.Price.ToString("N0") ₫ = @(it.Price * it.Quantity).ToString("N0") ₫</li>
+            }
+        </ul>
+
+        <p>Tổng: @total.ToString("N0") ₫</p>
+
+        <div>
+            <label asp-for="PaymentMethod"></label>
+            <select asp-for="PaymentMethod">
+                <option value="COD">COD</option>
+                <option value="Bank">Bank</option>
+                <option value="VNPay">VNPay</option>
+            </select>
+        </div>
+
+        <button type="submit">Đặt hàng</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,477 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_Layout";
+}
+<section id="home-section" class="hero">
+    <div class="home-slider owl-carousel">
+        @foreach (var i in ViewBag.ad)
+        {
+            <div class="slider-item js-fullheight">
+                <div class="overlay"></div>
+                <div class="container-fluid p-0">
+                    <div class="row d-md-flex no-gutters slider-text align-items-center justify-content-end" data-scrollax-parent="true">
+                        <img class="one-third order-md-last img-fluid" src="@i.Image" alt="">
+                        <div class="one-forth d-flex align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                            <div class="text">
+                                <span class="subheading">@i.Name</span>
+                                <div class="horizontal">
+                                    <h1 class="mb-4 mt-3">@i.Target</h1>
+                                    <p class="mb-4">@Html.Raw(i.Content)</p>
+
+                                    <p><a href="#" class="btn-custom">Khám phá ngay</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+<section class="ftco-section ftco-no-pt ftco-no-pb">
+    <div class="container">
+        <div class="row no-gutters ftco-services">
+            <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services p-4 py-md-5">
+                    <div class="icon d-flex justify-content-center align-items-center mb-4">
+                        <span><i class="fa-solid fa-bag-shopping"></i></span>
+                    </div>
+                    <div class="media-body">
+                        <h3 class="heading">Giao hàng miễn phí</h3>
+                        <p>Chúng tôi hỗ trợ giao hàng miễn phí toàn quốc, nhanh chóng và an toàn đến tận tay khách hàng.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services p-4 py-md-5">
+                    <div class="icon d-flex justify-content-center align-items-center mb-4">
+                        <span><i class="fa-solid fa-headset"></i></span>
+                    </div>
+                    <div class="media-body">
+                        <h3 class="heading">Hỗ trợ khách hàng 24/7</h3>
+                        <p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng giải đáp mọi thắc mắc và hỗ trợ bạn bất cứ lúc nào.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services p-4 py-md-5">
+                    <div class="icon d-flex justify-content-center align-items-center mb-4">
+                        <span><i class="fa-solid fa-building-lock"></i></span>
+                    </div>
+                    <div class="media-body">
+                        <h3 class="heading">Thanh toán an toàn</h3>
+                        <p>Mọi giao dịch đều được bảo mật tuyệt đối, đảm bảo an toàn và tiện lợi cho khách hàng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+    <style>
+        .highlight-section {
+            background: linear-gradient(to right, #f9f9f9, #ffffff);
+            padding: 50px 0 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .highlight-heading h2 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #222;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+            .highlight-heading h2::after {
+                content: "";
+                display: block;
+                width: 60px;
+                height: 4px;
+                background: #ff4d4d;
+                margin: 10px auto 0 auto;
+                border-radius: 2px;
+            }
+
+        .highlight-heading p {
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+    <div class="container">
+        @foreach (var cate in ViewBag.cate)
+        {
+            <div class="row justify-content-center mb-3 pb-3">
+                <div class="col-md-12 heading-section text-center ftco-animate highlight-heading">
+                    <h2 class="mb-4">@cate.Name</h2>
+                    <p>@cate.Description</p>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="container">
+        <div class="row">
+            @foreach (var pr in ViewBag.pr)
+            {
+                // an toàn cho các field nullable
+                var price = pr.Price ?? 0d;
+                var sale = pr.Sale ?? 0d;
+                var useSale = (sale > 0 && sale < price);
+                var finalPrice = useSale ? sale : price;
+                int discountPercent = 0;
+                if (useSale && price > 0)
+                {
+                    discountPercent = 100 - (int)Math.Round((sale / price) * 100.0);
+                }
+                <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+                    <div class="product d-flex flex-column">
+                        <a href="/chi_tiet/@pr.Id" class="img-prod">
+                            <img class="img-fluid" src="@pr.Image" alt="@pr.Name"
+                                 style="width: 640px; height: 250px; object-fit: cover;" />
+                            @if (useSale)
+                            {
+                                <span class="status">@discountPercent% Off</span>
+                            }
+                            <div class="overlay"></div>
+                        </a>
+                        <div class="text py-3 pb-4 px-3">
+
+                            <h3>
+                                <a href="/chi_tiet/@pr.Id">
+                                    @pr.Name
+                                </a>
+                            </h3>
+                            <div class="pricing">
+                                <p class="price">
+                                    @if (pr.Sale != null && pr.Sale < pr.Price)
+                                    {
+                                        <span style="text-decoration: line-through; color: gray; margin-right: 8px;">
+                                            @String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:C0}", pr.Price)
+                                        </span>
+                                        <span style="color: red; font-weight: bold;">
+                                            @String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:C0}", pr.Sale)
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span>
+                                            @String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:C0}", pr.Price)
+                                        </span>
+                                    }
+                                </p>
+                            </div>
+
+                            <p class="bottom-area d-flex px-3">
+                                <a href="/Cart/Add/@pr.Id" class="add-to-cart text-center py-2 mr-1">
+                                    <span>Thêm giỏ hàng<i class="ion-ios-add ml-1"></i></span>
+                                </a>
+                                <a href="/Cart/BuyNow/@pr.Id" class="buy-now text-center py-2">
+                                    Mua ngay<span><i class="ion-ios-cart ml-1"></i></span>
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        @foreach (var cates in ViewBag.cates)
+        {
+            <div class="row justify-content-center mb-3 pb-3">
+                <div class="col-md-12 heading-section text-center ftco-animate highlight-heading">
+                    <h2 class="mb-4">@cates.Name</h2>
+                    <p>@cates.Description</p>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="container">
+        <div class="row">
+            @foreach (var prs in ViewBag.prs)
+            {
+                // an toàn cho các field nullable
+                var price = prs.Price ?? 0d;
+                var sale = prs.Sale ?? 0d;
+                var useSale = (sale > 0 && sale < price);
+                var finalPrice = useSale ? sale : price;
+                int discountPercent = 0;
+                if (useSale && price > 0)
+                {
+                    discountPercent = 100 - (int)Math.Round((sale / price) * 100.0);
+                }
+                <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+                    <div class="product d-flex flex-column">
+                        <a href="/chi_tiet/@prs.Id" class="img-prod">
+                            <img class="img-fluid" src="@prs.Image" alt="@prs.Name"
+                                 style="width: 640px; height: 250px; object-fit: cover;" />
+                            @if (useSale)
+                            {
+                                <span class="status">@discountPercent% Off</span>
+                            }
+                            <div class="overlay"></div>
+                        </a>
+                        <div class="text py-3 pb-4 px-3">
+
+                            <h3>
+                                <a href="/chi_tiet/@prs.Id">
+                                    @prs.Name
+                                </a>
+                            </h3>
+                            <div class="pricing">
+                                <p class="price">
+                                    @if (prs.Sale != null && prs.Sale < prs.Price)
+                                    {
+                                        <span style="text-decoration: line-through; color: gray; margin-right: 8px;">
+                                            @String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:C0}", prs.Price)
+                                        </span>
+                                        <span style="color: red; font-weight: bold;">
+                                            @String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:C0}", prs.Sale)
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span>
+                                            @String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:C0}", prs.Price)
+                                        </span>
+                                    }
+                                </p>
+                            </div>
+
+                            <p class="bottom-area d-flex px-3">
+                                <a href="/Cart/Add/@prs.Id" class="add-to-cart text-center py-2 mr-1">
+                                    <span>Thêm vào giỏ <i class="ion-ios-add ml-1"></i></span>
+                                </a>
+                                <a href="/Cart/BuyNow/@prs.Id" class="buy-now text-center py-2">
+                                    Mua ngay<span><i class="ion-ios-cart ml-1"></i></span>
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    </div>
+</section>
+
+
+@{
+    var sales = ViewBag.sales as List<Product>;
+}
+<section class="ftco-section ftco-deal bg-primary">
+    <div class="container">
+        <div class="row">
+            @if (sales != null && sales.Count > 0)
+            {
+                @foreach (var item in sales)
+                {
+                    double price = item.Price ?? 0; // Giá gốc
+                    double sale = item.Sale ?? 0;   // Giá khuyến mãi
+
+                    // ✅ Tính % giảm
+                    double discountPercent = price > 0
+                    ? Math.Round(((price - sale) / price) * 100, 0)
+                    : 0;
+
+                    <div class="col-md-6 mb-4">
+                        <a href="chi_tiet/@item.Id"><img src="@item.Image" class="img-fluid" alt="@item.Name" style="height:540px;width:500px;mix-blend-mode: normal;background-color: transparent;" /></a>
+
+                        <div class="heading-section heading-section-white mt-3">
+                            <span class="subheading">Deal Hot</span>
+                            <a href="chi_tiet/@item.Id"><h2 class="mb-3">@item.Name</h2></a>
+                            
+                        </div>
+
+                        <div class="text-deal">
+                            <p class="price">
+                                <!-- Giá gốc -->
+                                <span class="mr-2 price-dc">
+                                    @String.Format(
+                                             new System.Globalization.CultureInfo("vi-VN"),
+                                             "{0:C0}", price
+                                             )
+                                </span>
+
+                                <!-- Giá khuyến mãi -->
+                                <span class="price-sale">
+                                    @String.Format(
+                                             new System.Globalization.CultureInfo("vi-VN"),
+                                             "{0:C0}", sale
+                                             )
+                                </span>
+
+                                <!-- Badge giảm giá -->
+                                @if (discountPercent > 0)
+                                {
+                                    <span class="badge bg-danger text-white ml-2">
+                                        -@discountPercent%
+                                    </span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center text-white">
+                    <h4>Hiện chưa có sản phẩm khuyến mãi</h4>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+
+
+
+<section class="ftco-section testimony-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="services-flow">
+                    <div class="services-2 p-4 d-flex ftco-animate">
+                        <div class="icon">
+                            <span><i class="fa-solid fa-bag-shopping"></i></span>
+                        </div>
+                        <div class="text">
+                            <h3>Giao hàng miễn phí</h3>
+                            <p class="mb-0">Chúng tôi hỗ trợ giao hàng miễn phí toàn quốc, nhanh chóng và an toàn đến tận tay khách hàng.</p>
+                        </div>
+                    </div>
+                    <div class="services-2 p-4 d-flex ftco-animate">
+                        <div class="icon">
+                            <span><i class="fa-solid fa-box-open"></i></span>
+                        </div>
+                        <div class="text">
+                            <h3>Quà tặng có giá trị</h3>
+                            <p class="mb-0">Họ sống tách biệt. Một con sông nhỏ tên là Duden chảy</p>
+                        </div>
+                    </div>
+                    <div class="services-2 p-4 d-flex ftco-animate">
+                        <div class="icon">
+                            <span><i class="fa-solid fa-headset"></i></span>
+                        </div>
+                        <div class="text">
+                            <h3>Hỗ trợ khách hàng 24/7</h3>
+                            <p class="mb-0">Đội ngũ chăm sóc khách hàng luôn sẵn sàng giải đáp mọi thắc mắc và hỗ trợ bạn bất cứ lúc nào.</p>
+                        </div>
+                    </div>
+                    <div class="services-2 p-4 d-flex ftco-animate">
+                        <div class="icon">
+                            <span><i class="fa-solid fa-building-lock"></i></span>
+                        </div>
+                        <div class="text">
+                            <h3>Thanh toán an toàn</h3>
+                            <p class="mb-0">Mọi giao dịch đều được bảo mật tuyệt đối, đảm bảo an toàn và tiện lợi cho khách hàng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="heading-section ftco-animate mb-5">
+                    <h2 class="mb-4">Khách hàng nói về chúng tôi</h2>
+                    <p>"Hơn 10.000 khách hàng đã tin tưởng lựa chọn Minishop nhờ sản phẩm chính hãng, giao hàng nhanh và dịch vụ tận tâm."</p>
+                </div>
+                <div class="carousel-testimony owl-carousel">
+                    @if (ViewBag.Comments != null)
+                    {
+                        foreach (var cmt in (List<Shop_Clothes.Models.Comment>)ViewBag.Comments)
+                        {
+                            <div class="item">
+                                <div class="testimony-wrap position-relative">
+                                    <div class="user-img"
+                                         style="background-image: url(@(string.IsNullOrEmpty(cmt.ImageUrl) ? "/images/user.png" : cmt.ImageUrl))">
+                                        <span class="quote d-flex align-items-center justify-content-center">
+                                            <i class="fa fa-quote-left"></i>
+                                        </span>
+                                    </div>
+                                    <div class="text mt-3">
+                                        <p class="mb-3">"@cmt.Comment1"</p>
+                                        <p class="name">@cmt.Name</p>
+                                        <div class="position">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                if (i <= (cmt.Rate ?? 0))
+                                                {
+                                                    <i class="fa fa-star text-warning"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="fa fa-star-o text-muted"></i>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-gallery">
+    <div class="container">
+        <div class="row justify-content-center">
+            @foreach (var igg in ViewBag.igg)
+            {               
+            <div class="col-md-8 heading-section text-center mb-4 ftco-animate">
+                    <h2 class="mb-4">@igg.Target</h2>
+                <p>@Html.Raw(igg.Content)</p>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="container-fluid px-0">
+        <div class="row no-gutters">
+            @foreach (var ig in ViewBag.ig)
+            {              
+            <div class="col-md-4 col-lg-2 ftco-animate">
+                    <a href="@ig.Image" class="gallery image-popup img d-flex align-items-center" style="background-image: url(@ig.Image);">
+                    <div class="icon mb-4 d-flex align-items-center justify-content-center">
+                            <span><i class="fa-brands fa-instagram"></i></span>
+                    </div>
+                </a>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+<script>
+    $('#comment-form').on('submit', function (e) {
+        e.preventDefault();
+
+        const commentData = {
+            ProductId: productId,
+            Name: $('#comment-name').val(),
+            Email: $('#comment-email').val(),
+            Content: $('#comment-content').val(),
+            Rating: $('input[name="rating"]:checked').val() || null // Đánh giá là tùy chọn
+        };
+    });
+
+    // Hàm hiển thị đánh giá dạng ngôi sao
+    function renderStars(rating) {
+        let stars = '';
+        for (let i = 1; i <= 5; i++) {
+            stars += i <= rating ? '<i class="fa fa-star"></i>' : '<i class="fa fa-star-o"></i>';
+        }
+        return `<div class="review-rating">${stars}</div>`;
+    }
+
+</script>

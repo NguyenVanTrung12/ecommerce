@@ -1,0 +1,120 @@
+﻿@model List<Shop_Clothes.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    Layout = "_Layout";
+}
+
+<div class="hero-wrap hero-bread" style="background-image: url('images/bg_6.jpg');">
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+            <div class="col-md-9 ftco-animate text-center">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a href="/">Trang chủ</a></span>
+                    <span>Giỏ hàng</span>
+                </p>
+                <h1 class="mb-0 bread">Giỏ hàng của tôi</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="ftco-section ftco-cart">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 ftco-animate">
+                <div class="cart-list">
+                    <table class="table">
+                        <thead class="thead-primary">
+                            <tr class="text-center">
+                                <th>&nbsp;</th>
+                                <th>&nbsp;</th>
+                                <th>Sản phẩm</th>
+                                <th>Giá</th>
+                                <th>Số lượng</th>
+                                <th>Tổng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr class="text-center">
+                                        <td class="product-remove">
+                                            <a asp-action="Remove" asp-route-id="@item.ProductId" onclick="return confirm('Bạn có chắc muốn sản phẩm này không')">
+                                                <span class="ion-ios-close"></span>
+                                            </a>
+                                        </td>
+                                        <td class="image-prod">
+                                            <div class="img" style="background-image:url(@item.Image);"></div>
+                                        </td>
+                                        <td class="product-name">
+                                            <h3>@item.ProductName</h3>
+                                        </td>
+                                        <td class="price">@item.Price.ToString("N0") ₫</td>
+                                        <td class="quantity">
+                                            <form asp-action="Update" method="post" class="d-flex align-items-center justify-content-center">
+                                                <input type="hidden" name="id" value="@item.ProductId" />
+                                                <input type="number" name="quantity" value="@item.Quantity" min="1"
+                                                       class="form-control text-center" style="width:70px; margin-right:8px;" />
+                                                <button type="submit" style="background-color:white"><i class="fas fa-sync-alt"></i></button>
+                                            </form>
+                                        </td>
+
+                                        <td class="total">@item.Total.ToString("N0") ₫</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center">Giỏ hàng trống</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            var subtotal = Model.Sum(x => x.Price * x.Quantity);
+            var delivery = 0;
+            var discount = 0;
+            var total = subtotal + delivery - discount;
+
+            <div class="row justify-content-start">
+                <div class="col col-lg-5 col-md-6 mt-5 cart-wrap ftco-animate">
+                    <div class="cart-total mb-3">
+                        <h3>Tổng giỏ hàng</h3>
+                        <p class="d-flex">
+                            <span>Tạm tính</span>
+                            <span>@subtotal.ToString("N0") ₫</span>
+                        </p>
+                        <p class="d-flex">
+                            <span>Phí vận chuyển</span>
+                            <span>@delivery.ToString("N0") ₫</span>
+                        </p>
+                        <p class="d-flex">
+                            <span>Giảm giá</span>
+                            <span>@discount.ToString("N0") ₫</span>
+                        </p>
+                        <hr>
+                        <p class="d-flex total-price">
+                            <span>Tổng cộng</span>
+                            <span>@total.ToString("N0") ₫</span>
+                        </p>
+                    </div>
+                    <p class="text-center">
+                        <a href="/cart/checkout" class="btn btn-success py-3 px-5">
+                            <i class="fas fa-credit-card"></i> Tiến hành thanh toán
+                        </a>
+                    </p>
+                </div>
+            </div>
+        }
+
+    </div>
+</section>

@@ -1,0 +1,61 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Color";
+    Layout = "AdminMaster";
+}
+@model Shop_Clothes.Models.Color
+
+<div class="container">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2 style="color:black"></h2>
+                </div>
+                <div class="col-sm-6">
+                    <a class="btn btn-primary" asp-controller="Color" asp-action="Index">Trở lại<i class='fas'>&#xf3e5;</i></a>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Lưu lại</button>
+                </div>
+            </div>
+        </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <!-- Tên Màu -->
+        <div class="mb-3">
+            <label class="form-label"><b>Tên Màu:</b></label>
+            <input type="text" class="form-control" asp-for="Name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <!-- Mã Màu -->
+        <div class="form-group">
+            <label class="form-label"><b>Chọn Màu:</b></label>
+            <select class="form-control" asp-for="CodeColor">
+                <option value="1">Màu Đỏ</option>
+                <option value="2">Màu Xanh Lá</option>
+                <option value="3">Màu Xanh Dương</option>
+            </select>
+            <span asp-validation-for="CodeColor" class="text-danger"></span>
+        </div>
+
+        <!-- Nút Hành Động -->
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2 style="color:black"></h2>
+                </div>
+                <div class="col-sm-6">
+                    <a class="btn btn-primary" asp-controller="Color" asp-action="Index">Trở lại<i class='fas'>&#xf3e5;</i></a>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Lưu lại</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

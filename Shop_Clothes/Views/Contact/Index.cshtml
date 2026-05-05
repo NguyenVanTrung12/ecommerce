@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+
+@model X.PagedList.IPagedList<Shop_Clothes.Models.Contact>
+@using X.PagedList.Mvc.Core;
+<div class="container-fluid">
+    <h4>Quản Lí <b>Liên Hệ</b></h4>
+    <div class="table-wrapper table-responsive">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Contact" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Contact" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Contact" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i><span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-success">
+                    <tr>
+                        <th>
+                            <span class="custom-checkbox">
+                                <input type="checkbox" id="selectAll" />
+                                <label for="selectAll"></label>
+                            </span>
+                        </th>
+                        <th>Tên</th>
+                        <th>Công ty</th>
+                        <th>Địa chỉ</th>
+                        <th>SĐT</th>
+                        <th>Email</th>
+                        <th>Nội dung</th>
+                        <th>Ngày tạo</th>
+                        <th>Thứ tự</th>
+                        <th>Trạng thái</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var contact in Model)
+                    {
+                        <tr>
+                            <td class="TableView_tdCenter">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="checkbox_@contact.Id" name="options[]" value="@contact.Id" />
+                                    <label for="checkbox_@contact.Id"></label>
+                                </span>
+                            </td>
+                            <td class="TableView_Text">@contact.Name</td>
+                            <td class="TableView_Text">@contact.Company</td>
+                            <td class="TableView_Text">@contact.Address</td>
+                            <td class="TableView_Text">@contact.Phone</td>
+                            <td class="TableView_Text">@contact.Mail</td>
+                            <td class="TableView_Text">@contact.Detail</td>
+                            <td class="TableView_Text">@(contact.Date?.ToString("dd/MM/yyyy"))</td>
+                            <td class="TableView_Number">@contact.Position</td>
+                            <td class="TableView_TextShort">
+                                @if (contact.Active == 0)
+                                {
+                                    <span class="badge bg-danger">Ẩn</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Hiển thị</span>
+                                }
+                            </td>
+                            <td class="TableView_Function">
+                                <a asp-controller="Contact" asp-action="Edit" asp-route-id="@contact.Id" class="edit" data-toggle="modal">
+                                    <i class="material-icons" data-toggle="tooltip" title="Chỉnh sửa">&#xE254;</i>
+                                </a>
+                                <a asp-controller="Contact" asp-action="Delete" asp-route-id="@contact.Id" class="delete" onclick="return confirm('Bạn có chắc muốn xóa không?');" data-toggle="modal">
+                                    <i class="material-icons" data-toggle="tooltip" title="Xóa">&#xE872;</i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="clearfix">
+            @Html.PagedListPager(Model, page => Url.Action("Index", "Contact", new { page = page }))
+        </div>
+        <div class="table-title" style="margin-top:20px">
+            <div class="row">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <a asp-controller="Contact" asp-action="Add" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Thêm</span></a>
+                    <a asp-controller="Contact" asp-action="DeleteAll" onclick="return confirm('Bạn có chắc muốn xóa tất cả dữ liệu trong bảng không?');" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Xóa</span></a>
+                    <a asp-controller="Contact" asp-action="Index" class="btn btn-primary" data-toggle="modal"><i class="fa-solid fa-arrows-rotate"></i> <span>Làm mới</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

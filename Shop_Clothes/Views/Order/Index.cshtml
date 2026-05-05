@@ -1,0 +1,157 @@
+﻿@{
+    Layout = "AdminMaster";
+}
+@model X.PagedList.IPagedList<Shop_Clothes.Models.Order>
+@using X.PagedList.Mvc.Core
+@using X.PagedList
+@using System.Globalization
+
+@{
+    // Badge màu cho trạng thái thanh toán (theo model: 0=Pending, 1=Paid, 2=Failed)
+    string Badge(int pay)
+        => pay == 1 ? "bg-success" : pay == 2 ? "bg-danger" : "bg-secondary";
+
+    string PayText(int pay)
+        => pay == 1 ? "ĐÃ THANH TOÁN" : pay == 2 ? "THẤT BẠI/HỦY" : "CHƯA THANH TOÁN";
+
+    // Chuyển số PaymentMethod sang chữ (chỉnh theo ý bạn nếu cần)
+    string PaymentMethodText(int method) => method switch
+    {
+        1 => "Thanh toán khi nhận hàng",
+        2 => "VNPay",
+        3 => "Momo",
+        0 => "Không xác định",
+        _ => "Khác"
+    };
+
+    // Badge màu cho phương thức thanh toán
+    string PaymentMethodBadge(int method) => method switch
+    {
+        1 => "bg-primary",
+        2 => "bg-info",
+        3 => "bg-warning",
+        _ => "bg-secondary"
+    };
+}
+
+<div class="container-fluid">
+    <div class="table-wrapper">
+        <div class="table-title d-flex justify-content-between align-items-center">
+            <h4 class="m-0">Quản lý đơn hàng</h4>
+            <div>
+                <a asp-controller="Order" asp-action="Index" class="btn btn-primary">
+                    <i class="fa-solid fa-arrows-rotate"></i> <span>Làm mới</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-success">
+                    <tr>
+                        <th><input type="checkbox" id="selectAll" /></th>
+                        <th>Mã đơn hàng</th>
+                        <th>Khách hàng</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Địa chỉ</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Thanh toán</th>
+                        <th>Hình thức thanh toán</th>
+                        <th>Trạng thái</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                       
+                            // Đặt biến C# trong block để Razor không nhầm lẫn
+                            var payStatus = order.PaymentStatus;       // int
+                            var paymentMethod = order.PaymentMethod;   // int
+                            var totalPrice = order.TotalPrice ?? 0.0;  // double
+                        
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="options[]" value="@order.Id" />
+                            </td>
+                            <td>#@order.Id</td>
+                            <td>@order.Name</td>
+                            <td>@order.Mail</td>
+                            <td>@order.Phone</td>
+                            <td>@order.Address</td>
+                            <td>@order.Date?.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <span class="fw-bold text-danger">
+                                    @String.Format(new CultureInfo("vi-VN"), "{0:C0}", totalPrice)
+                                </span>
+                            </td>
+
+                            <!-- Cột Thanh toán -->
+                            <td>
+                                <span class="badge @(Badge(payStatus))">
+                                    @PayText(payStatus)
+                                </span>
+                            </td>
+
+                            <!-- Hình thức thanh toán -->
+                            <td>
+                                <span class="badge @(PaymentMethodBadge(paymentMethod))">
+                                    @PaymentMethodText(paymentMethod)
+                                </span>
+                            </td>
+
+                            <td>
+                                @switch (order.Status)
+                                {
+                                    case 0:
+                                        <span class="badge bg-warning">Chờ xử lý</span>
+                                        break;
+                                    case 1:
+                                        <span class="badge bg-info">Đang giao</span>
+                                        break;
+                                    case 2:
+                                        <span class="badge bg-success">Hoàn thành</span>
+                                        break;
+                                    case 3:
+                                        <span class="badge bg-danger">Hủy</span>
+                                        break;
+                                    default:
+                                        <span class="badge bg-secondary">Không xác định</span>
+                                        break;
+                                }
+                            </td>
+                            <td class="TableView_Function">
+                                <a asp-controller="Order" asp-action="Details" asp-route-id="@order.Id" title="Xem chi tiết">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                                <a asp-controller="Order" asp-action="Edit" asp-route-id="@order.Id" title="Sửa" style="color:#2072db">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                                <a asp-controller="Order" asp-action="Delete" asp-route-id="@order.Id" style="color:red"
+                                   onclick="return confirm('Bạn có chắc muốn xóa đơn hàng này không?');"
+                                   title="Xóa">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-center">
+            @Html.PagedListPager(
+                (IPagedList)Model,
+                page => Url.Action("Index", "Order", new { page }),
+                new PagedListRenderOptions()
+                {
+                    UlElementClasses = new[] { "pagination" },
+                    LiElementClasses = new[] { "page-item" },
+                    PageClasses = new[] { "page-link" }
+                }
+            )
+        </div>
+    </div>
+</div>

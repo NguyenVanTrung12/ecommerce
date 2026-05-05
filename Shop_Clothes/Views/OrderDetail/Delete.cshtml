@@ -1,0 +1,32 @@
+﻿@model Shop_Clothes.Models.OrderDetail
+@{
+    ViewData["Title"] = "Xóa chi tiết sản phẩm";
+    Layout = "AdminMaster";
+}
+
+<h2 class="mb-3 text-danger">Xóa chi tiết sản phẩm</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Mã đơn:</strong> @Model.OrderId</p>
+        <p><strong>Sản phẩm:</strong> @Model.Product?.Name</p>
+        <p><strong>Số lượng:</strong> @Model.Quantity</p>
+        <p><strong>Đơn giá:</strong> @(Model.Price?.ToString("N0")) VNĐ</p>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="alert alert-danger">
+        ⚠️ Bạn có chắc chắn muốn xóa sản phẩm này khỏi đơn hàng?
+    </div>
+
+    <button type="submit" class="btn btn-danger">
+        <i class="fa fa-trash"></i> Xóa
+    </button>
+    <a asp-controller="Order" asp-action="Delete" asp-route-id="@Model.OrderId" class="btn btn-secondary">
+        <i class="fa fa-arrow-left"></i> Quay lại đơn hàng
+    </a>
+</form>

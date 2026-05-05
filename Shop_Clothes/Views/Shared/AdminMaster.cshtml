@@ -1,0 +1,116 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpCTA
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Admin Page</title>
+
+    <!-- Kiểm tra quyền truy cập -->
+    @if (httpCTA.HttpContext.Session.GetString("username") == null ||
+    httpCTA.HttpContext.Session.GetString("role") != "Admin")
+    {
+        <script>
+            alert("Bạn không có quyền truy cập trang quản trị!");
+            window.location.href = '/logon';
+        </script>
+    }
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/css_admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="icon" href="https://c1.klipartz.com/pngpicture/80/60/sticker-png-earth-logo-world-world-war-i-globe-world-map-circle.png" type="image/gif" sizes="25x25">
+
+    <link rel="stylesheet" href="~/lib/jqueryui/themes/base/theme.css" />
+    <link rel="stylesheet" href="~/lib/jqueryui/themes/base/jquery-ui.css" />
+    <link rel="stylesheet" href="~/elfinder/css/elfinder.full.css" />
+    <link rel="stylesheet" href="~/elfinder/css/theme.min.css" />
+    <link rel="stylesheet" href="~/elfinder-material-theme/Material/css/theme-gray.css" />
+    <link href="~/css/changepassword.css" rel="stylesheet" />
+
+
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <h3 style="background: linear-gradient(40deg, #2096ff, #05ffa3); padding: 35px 0px; color: white; text-align: center">
+                PHẦN MỀM QUẢN LÝ
+            </h3>
+        </div>
+
+        <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: #4CAF50;">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <button class="dropbtn">Quản lý</button>
+                            <div class="dropdown-content">
+                                <a asp-controller="Config" asp-action="Edit">Config</a>
+                                <a asp-controller="Page" asp-action="Index">Danh mục Menu</a>
+                                <a asp-controller="Contact" asp-action="Index">Liên hệ, phản hồi</a>
+                                <a asp-controller="Advertise" asp-action="Index">Quảng cáo</a>
+                                <a asp-controller="User" asp-action="Index">Người dùng</a>
+                                <a asp-controller="Report" asp-action="Index">Báo cáo truy cập</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="dropbtn">Quản lý sản phẩm</button>
+                            <div class="dropdown-content">
+                                <a asp-controller="Category" asp-action="Index">Danh mục sản phẩm</a>
+                                <a asp-controller="Brand" asp-action="Index">Thương hiệu</a>
+                                <a asp-controller="Supplier" asp-action="Index">Nhà cung cấp</a>
+                                <a asp-controller="Color" asp-action="Index">Màu sắc</a>
+                                <a asp-controller="Size" asp-action="Index">Kích cỡ</a>
+                                <a asp-controller="ImageDetail" asp-action="Index">Hình ảnh</a>
+                                <a asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="dropbtn">Quản lý đơn hàng</button>
+                            <div class="dropdown-content">
+                                <a asp-controller="Order" asp-action="Index">Đơn hàng</a>                               
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end align-items-center">
+                        @{
+                            var username = httpCTA.HttpContext.Session.GetString("hoten");
+                        }
+                        @if (!string.IsNullOrEmpty(username))
+                        {
+                            <span class="dangnhap" style="font-weight:bold">[ Xin chào @username ]</span>
+                        }
+                        <a class="dangnhap" asp-controller="Admin" asp-action="Index">[ Trang quản trị ]</a>
+                        <a class="dangnhap" asp-controller="Home" asp-action="Index">[ Trang người dùng ]</a>
+                        <a class="dangnhap" asp-controller="Logon" asp-action="ChangePassword">[ Đổi mật khẩu ]</a>
+                        <a class="dangnhap" asp-controller="Logon" asp-action="Logout">[ Đăng xuất ]</a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        @RenderBody()
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

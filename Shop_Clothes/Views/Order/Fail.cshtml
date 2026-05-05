@@ -1,0 +1,8 @@
+﻿@model Shop_Clothes.Models.Order
+@{
+    ViewData["Title"] = "Thanh toán thất bại";
+}
+<h2>❌ Thanh toán thất bại / đã huỷ</h2>
+<p>Đơn hàng #: <strong>@Model.Id</strong></p>
+<p>Vui lòng thử lại hoặc chọn phương thức khác.</p>
+<p><a asp-controller="Order" asp-action="Details" asp-route-id="@Model.Id">Xem chi tiết đơn</a></p>
